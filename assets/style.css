@@ -1,0 +1,164 @@
+/* 色は変数だけ変えれば、別アプリの同じレイアウトに使える。 */
+:root {
+  --accent-start: #ff8a3d;
+  --accent-mid: #ff5c8a;
+  --accent-end: #7a5cff;
+  --page-bg: #fbf6f2;
+  --card-bg: #ffffff;
+  --text: #1c1917;
+  --muted: #57534e;
+  --link: #9a3412;
+  --shadow: 0 8px 24px rgba(60, 30, 20, 0.07);
+  --toc-bg: rgba(255, 255, 255, 0.72);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page-bg: #0c1730;
+    --card-bg: #172544;
+    --text: #f4f0e8;
+    --muted: #d5d0c6;
+    --link: #ffc2a8;
+    --shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+    --toc-bg: rgba(23, 37, 68, 0.9);
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  margin: 0;
+  background: var(--page-bg);
+  color: var(--text);
+  font-family: -apple-system, "Hiragino Sans", sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.site-header {
+  background: linear-gradient(125deg, var(--accent-start), var(--accent-mid) 52%, var(--accent-end));
+  color: #fff;
+}
+
+.site-header .wrap {
+  padding-top: 2.75rem;
+  padding-bottom: 2.4rem;
+}
+
+.app-name {
+  margin: 0 0 0.35rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1.35;
+  font-weight: 700;
+}
+
+.dates {
+  margin: 1rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+main.wrap {
+  padding-top: 1.5rem;
+  padding-bottom: 2.5rem;
+}
+
+.toc {
+  margin: 0 0 1.15rem;
+  padding: 1rem 1.15rem 1.1rem;
+  background: var(--toc-bg);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+.toc p {
+  margin: 0 0 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.toc ol {
+  margin: 0;
+  padding-left: 1.3rem;
+}
+
+.toc a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.toc a:hover,
+.toc a:focus-visible {
+  color: var(--accent-mid);
+}
+
+.card {
+  margin: 0 0 1rem;
+  padding: 1.2rem 1.25rem 1.3rem;
+  background: var(--card-bg);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+.card h2 {
+  display: flex;
+  align-items: stretch;
+  gap: 0.7rem;
+  margin: 0 0 0.75rem;
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+
+.card h2::before {
+  content: "";
+  width: 4px;
+  border-radius: 999px;
+  background: linear-gradient(var(--accent-start), var(--accent-mid), var(--accent-end));
+}
+
+p, li { font-size: 16px; }
+
+.card p { margin: 0 0 0.9rem; }
+.card p:last-child { margin-bottom: 0; }
+
+ul {
+  margin: 0 0 0.9rem;
+  padding-left: 1.3rem;
+}
+
+a {
+  color: var(--link);
+  word-break: break-all;
+}
+
+.site-footer {
+  padding-bottom: 2rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.site-footer p { margin: 0; }
+
+section[id] { scroll-margin-top: 1rem; }
